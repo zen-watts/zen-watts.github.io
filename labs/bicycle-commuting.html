@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bicycle commuting project | Jarret Fossen</title>
+  <meta name="description" content="A summary of our DATA 3301 final project on predicting bicycle commuting across U.S. cities.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>figure { margin: 1.5rem 0; } figure img { display: block; width: 100%; max-width: 800px; height: auto; border-radius: 8px; } figcaption { font-size: .9rem; margin-top: .5rem; } .report p { max-width: 75ch; } </style>
+</head>
+<body>
+  <header class="site-header"><div class="container"><nav aria-label="Main"><a class="site-title" href="../">Jarret Fossen</a><a href="../#projects">Projects</a></nav></div></header>
+  <main class="container report">
+    <section><p class="subtitle">DATA 3301 · Fall 2026 · Group project</p><h1>Bicycle networks, climate, and commuting across U.S. cities</h1>
+      <p>Our team investigated how bicycle networks, city characteristics, and local climate relate to the percentage of workers who usually bike to work. We combined 2024 PeopleForBikes ratings, 2020–2024 American Community Survey estimates, and 1991–2020 PRISM climate normals, focusing on incorporated places with at least 1,000 residents.</p>
+      <p>My main contributions were comparing distance metrics in k-nearest neighbors and evaluating whether climate variables improved predictions.</p>
+    </section>
+    <section id="distance"><h2>Distance metrics and KNN</h2>
+      <p>I compared Euclidean and Manhattan distance using 15-neighbor KNN models and two feature sets: overall bike-network score or bike access to jobs. All four KNN models improved over the training-mean baseline in cross-validation, with only small differences between the distance metrics.</p>
+      <figure><img src="../assets/knn-results.png" alt="Cross-validation RMSE: training mean 1.066; Euclidean and Manhattan models range from 0.942 to 0.957 percentage points."><figcaption>Mean cross-validation RMSE from the final report, visualized for this portfolio.</figcaption></figure>
+    </section>
+    <section id="climate"><h2>Adding climate variables</h2>
+      <p>I evaluated linear regression, KNN, and decision trees with and without January mean temperature, July mean temperature, and annual precipitation. All three models improved on the held-out cities after adding climate, but the decision tree's cross-validation RMSE increased from 1.098 to 1.155 percentage points even as its held-out RMSE fell from 1.634 to 1.396.</p>
+      <figure><img src="../assets/climate-results.png" alt="Decision tree held-out RMSE falls from 1.634 to 1.396, while cross-validation RMSE rises from 1.098 to 1.155 percentage points."><figcaption>Decision tree error before and after adding climate, from the final report.</figcaption></figure>
+      <p>Held-out RMSE improved by 0.238 percentage points for the tree, 0.068 for KNN, and 0.033 for linear regression. The results show why both held-out and cross-validation performance matter.</p>
+    </section>
+    <section><h2>Takeaway</h2><p>Network quality, demographic characteristics, and climate can provide predictive information, but the value of each feature depends on the model. These results describe predictive associations rather than causal effects.</p><p><a href="../#projects">Back to portfolio</a></p></section>
+  </main>
+  <footer class="site-footer"><div class="container"><p>Jarret Fossen, 2026</p></div></footer>
+</body>
+</html>
